@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src https://fonts.gstatic.com; img-src 'self' data: https: http:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none';"/>
+<title>The Heart ♡</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { primary:'#ee2b5b', sage:'#9eb3a2', blush:'#fce4ec' },
+      fontFamily: {
+        display:['"Noto Serif"','serif'],
+        calligraphy:['"Great Vibes"','cursive'],
+        sans:['Inter','sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{background:#fdf8f8;min-height:100dvh;font-family:"Noto Serif",serif}
+.watercolor-bg{background:radial-gradient(circle at 0% 0%,rgba(252,228,236,0.9) 0%,transparent 50%),radial-gradient(circle at 100% 100%,rgba(158,179,162,0.2) 0%,transparent 50%),radial-gradient(circle at 50% 50%,rgba(252,228,236,0.4) 0%,#fdf8f8 100%)}
+.watercolor-thread{background-color:#fdfbf7;background-image:radial-gradient(circle at 20% 20%,rgba(230,225,240,0.5) 0%,transparent 40%),radial-gradient(circle at 80% 80%,rgba(238,43,91,0.05) 0%,transparent 40%)}
+.watercolor-vault{background-color:#f8f6f6;background-image:radial-gradient(circle at 10% 20%,rgba(238,43,91,0.06) 0%,transparent 40%),radial-gradient(circle at 90% 80%,rgba(158,179,162,0.12) 0%,transparent 40%)}
+.watercolor-quill{background-color:#fdfaf9;background-image:radial-gradient(circle at top left,rgba(238,43,91,0.05) 0%,transparent 40%),radial-gradient(circle at bottom right,rgba(238,43,91,0.08) 0%,transparent 50%)}
+.organic-blob{border-radius:60% 40% 30% 70% / 60% 30% 70% 40%}
+.organic-card{border-radius:60% 40% 70% 30% / 40% 50% 60% 50%}
+.vignette{mask-image:radial-gradient(circle,black 50%,transparent 95%);-webkit-mask-image:radial-gradient(circle,black 50%,transparent 95%)}
+.stain{background:radial-gradient(circle at center,rgba(238,43,91,0.07) 0%,transparent 70%)}
+.glass{background:rgba(255,255,255,0.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.65)}
+.glass-nav{background:rgba(255,255,255,0.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(238,43,91,0.08)}
+.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;display:inline-block;text-transform:none;white-space:nowrap;word-wrap:normal}
+input:focus,textarea:focus{outline:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(238,43,91,0.2);border-radius:10px}
+.scrollbar-hide::-webkit-scrollbar{display:none}
+.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+.tag{font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:4px 11px;border-radius:9999px;display:inline-block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.fade-up{animation:fadeUp 0.5s ease forwards}
+.fade-in{animation:fadeIn 0.35s ease}
+.heartbeat{animation:heartBeat 1.9s ease-in-out infinite}
+.slide-up{animation:slideUp 0.38s cubic-bezier(0.32,0.72,0,1)}
+.pulse{animation:pulse 2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef} = React;
+
+// ── Constants ─────────────────────────────────────────────
+const ROSE='#ee2b5b', SAGE='#9eb3a2', BLUSH='#fce4ec', BG='#fdf8f8';
+const MILESTONES=[50,100,200,300,365,400,500,600,700,730,777,800,900,1000,1095,1111,1200,1461,1500,1826,2000];
+const TAGS=['💕 First Time','✈️ Travel','🍽️ Food & Dates','🎉 Celebration','🌙 Everyday Magic','🏆 Milestone','😂 Funny'];
+const LETTER_TYPES=['Love Letter','Rainy Day Note','Anniversary','Future Self','Just Because'];
+const BUCKET_CATS=['✈️ Travel','🎭 Experience','📚 Learn Together','🏠 Home & Nest','🌟 Life Milestone'];
+const TAGCOLORS={'💕 First Time':'#e0607a','✈️ Travel':'#5b9ec9','🍽️ Food & Dates':'#c49a4a','🎉 Celebration':'#9b6dc0','🌙 Everyday Magic':'#6b94c9','🏆 Milestone':'#ee2b5b','😂 Funny':'#5aab7e'};
+
+// ── Supabase Config ──────────────────────────────────────
+// Replace these with your Supabase project values from supabase.com → Settings → API
+const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
+const sbReady=()=>SUPABASE_URL!=='YOUR_SUPABASE_PROJECT_URL'&&SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY';
+let _sb=null;
+const getSB=()=>{if(!_sb&&sbReady())_sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);return _sb};
+const getCoupleCode=()=>localStorage.getItem('heart-couple-code')||null;
+const genCode=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:6},()=>c[Math.floor(Math.random()*c.length)]).join('')};
+
+// ── Storage (Supabase primary · IndexedDB · localStorage) ─
+const DB_NAME='heart-db',DB_VER=1,DB_STORE='data';
+const openDB=()=>new Promise((res,rej)=>{
+  const r=indexedDB.open(DB_NAME,DB_VER);
+  r.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE)};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+});
+const localSet=async(k,v)=>{
+  try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+  try{const db=await openDB();const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(v,k)}catch(e){}
+};
+const store=async(k,v)=>{
+  await localSet(k,v);
+  const code=getCoupleCode();
+  if(code&&sbReady()){try{await getSB().from('heart_data').upsert({couple_code:code,key:k,value:v,updated_at:new Date().toISOString()},{onConflict:'couple_code,key'})}catch(e){}}
+};
+const retrieve=async(k)=>{
+  const code=getCoupleCode();
+  if(code&&sbReady()){
+    try{
+      const{data,error}=await getSB().from('heart_data').select('value').eq('couple_code',code).eq('key',k).maybeSingle();
+      if(!error&&data!==null){await localSet(k,data.value);return data.value}
+    }catch(e){}
+  }
+  try{
+    const db=await openDB();
+    return new Promise(res=>{
+      const tx=db.transaction(DB_STORE,'readonly');const r=tx.objectStore(DB_STORE).get(k);
+      r.onsuccess=()=>{if(r.result!==undefined)res(r.result);else{try{const v=localStorage.getItem(k);res(v?JSON.parse(v):null)}catch(e){res(null)}}};
+      r.onerror=()=>{try{const v=localStorage.getItem(k);res(v?JSON.parse(v):null)}catch(e){res(null)}};
+    });
+  }catch(e){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+};
+const loadAllFromSupabase=async(code)=>{
+  if(!sbReady())return null;
+  try{
+    const{data,error}=await getSB().from('heart_data').select('key,value').eq('couple_code',code);
+    if(error||!data||data.length===0)return null;
+    const map={};data.forEach(r=>{map[r.key]=r.value});
+    return map;
+  }catch(e){return null}
+};
+
+// ── Helpers ───────────────────────────────────────────────
+const elapsed=(d)=>{
+  const diff=Date.now()-new Date(d).getTime();
+  if(diff<0)return{days:0,hours:0,mins:0,secs:0};
+  return{days:Math.floor(diff/86400000),hours:Math.floor((diff%86400000)/3600000),mins:Math.floor((diff%3600000)/60000),secs:Math.floor((diff%60000)/1000)};
+};
+const nextMilestone=(d)=>{
+  const days=Math.floor((Date.now()-new Date(d).getTime())/86400000);
+  const next=MILESTONES.find(m=>m>days);
+  if(!next)return{left:0,label:`${days} Days ✨`};
+  const label=next%365===0?`${next/365} Year${next/365>1?'s':''}`:next===777?'777 Lucky Days':next===1111?'1,111 Days':next===1461?'4 Years':`${next.toLocaleString()} Days`;
+  return{left:next-days,label};
+};
+const fmtDate=(d)=>{if(!d)return'';try{return new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}catch{return d}};
+const isLocked=(l)=>{if(!l.unlockDate)return false;return new Date(l.unlockDate)>new Date()};
+const daysToUnlock=(l)=>{if(!l.unlockDate)return 0;return Math.max(0,Math.ceil((new Date(l.unlockDate)-new Date())/86400000))};
+
+// ── Image compression for photo uploads ──────────────────
+const compressImage=(file,maxW=800,q=0.7)=>new Promise(res=>{
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');
+      let w=img.width,h=img.height;
+      if(w>maxW){h=h*maxW/w;w=maxW}
+      c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      res(c.toDataURL('image/jpeg',q));
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+// ── Security helpers ─────────────────────────────────────
+const isSafeUrl=(url)=>{
+  if(!url)return true;
+  if(url.startsWith('data:image/'))return true;
+  try{const u=new URL(url);return['http:','https:'].includes(u.protocol)}catch{return false}
+};
+const sanitizeUrl=(url)=>isSafeUrl(url)?url:'';
+const sanitizeText=(str,max=500)=>typeof str==='string'?str.slice(0,max):'';
+const validateArray=(d)=>Array.isArray(d)?d:[];
+const validateConfig=(c)=>{
+  if(!c||typeof c!=='object')return null;
+  if(typeof c.me!=='string'||typeof c.her!=='string'||typeof c.date!=='string')return null;
+  return{me:c.me.slice(0,50),her:c.her.slice(0,50),date:c.date.slice(0,10),songTitle:sanitizeText(c.songTitle||'',100),songArtist:sanitizeText(c.songArtist||'',100)};
+};
+const sanitizeMemory=(m)=>{
+  if(!m||typeof m!=='object'||!m.id)return null;
+  return{...m,id:Number(m.id),title:sanitizeText(m.title,200),caption:sanitizeText(m.caption,2000),imageUrl:sanitizeUrl(m.imageUrl||''),addedBy:sanitizeText(m.addedBy,50),tags:Array.isArray(m.tags)?m.tags.filter(t=>typeof t==='string').slice(0,10):[]};
+};
+const sanitizeLetter=(l)=>{
+  if(!l||typeof l!=='object'||!l.id)return null;
+  return{...l,id:Number(l.id),title:sanitizeText(l.title,200),content:sanitizeText(l.content,10000),author:sanitizeText(l.author,50),type:sanitizeText(l.type,50)};
+};
+const sanitizeNote=(n)=>{
+  if(!n||typeof n!=='object'||!n.id)return null;
+  return{...n,id:Number(n.id),text:sanitizeText(n.text,1000),author:sanitizeText(n.author,50)};
+};
+const sanitizeBucket=(b)=>{
+  if(!b||typeof b!=='object'||!b.id)return null;
+  return{...b,id:Number(b.id),text:sanitizeText(b.text,500),cat:sanitizeText(b.cat,50),done:!!b.done};
+};
+
+// ── Icon ──────────────────────────────────────────────────
+const Icon=({n,s=24,c,f=0,cls=''})=>(
+  <span className={`material-symbols-outlined select-none ${cls}`}
+    style={{fontSize:s,color:c||'inherit',fontVariationSettings:`'FILL' ${f},'wght' 400,'GRAD' 0,'opsz' ${s}`}}>
+    {n}
+  </span>
+);
+
+// ── Bottom Nav ────────────────────────────────────────────
+const NAVS=[
+  {s:'heart',i:'favorite',l:'Us'},
+  {s:'thread',i:'timeline',l:'Thread'},
+  {s:'vault',i:'auto_stories',l:'Vault'},
+  {s:'future',i:'explore',l:'Dreams'},
+  {s:'profile',i:'person',l:'Profile'},
+];
+const BottomNav=({cur,go})=>(
+  <nav className="fixed bottom-0 inset-x-0 z-40 glass-nav px-2 pb-5 pt-2">
+    <div className="flex justify-around max-w-md mx-auto">
+      {NAVS.map(({s,i,l})=>{
+        const on=cur===s;
+        return(
+          <button key={s} onClick={()=>go(s)} className="flex flex-col items-center gap-0.5 transition-all" style={{color:on?ROSE:`${SAGE}cc`}}>
+            <div className="relative flex items-center justify-center size-10">
+              {on&&<div className="absolute inset-0 organic-blob" style={{background:`${ROSE}18`}}/>}
+              <Icon n={i} s={22} f={on?1:0}/>
+            </div>
+            <span style={{fontFamily:'Inter',fontSize:10,fontWeight:600,letterSpacing:'0.07em',textTransform:'uppercase'}}>{l}</span>
+          </button>
+        );
+      })}
+    </div>
+  </nav>
+);
+
+// ── CoupleGate ────────────────────────────────────────────
+const CoupleGate=({onNew,onJoin})=>{
+  const [mode,setMode]=useState(null); // null | 'join'
+  const [code,setCode]=useState('');
+  const [loading,setLoading]=useState(false);
+  const [err,setErr]=useState('');
+
+  const handleJoin=async()=>{
+    const c=code.trim().toUpperCase();
+    if(c.length<4){setErr('Enter your couple code');return}
+    setLoading(true);setErr('');
+    try{
+      const data=await loadAllFromSupabase(c);
+      if(data===null&&sbReady()){setErr('Code not found — double-check and try again');setLoading(false);return}
+      localStorage.setItem('heart-couple-code',c);
+      onJoin(c,data||{});
+    }catch(e){setErr('Could not connect — check your internet');setLoading(false)}
+  };
+
+  return(
+    <div className="min-h-screen flex items-center justify-center p-6 watercolor-bg">
+      <div className="w-full max-w-sm fade-up">
+        <div className="text-center mb-8">
+          <div className="heartbeat inline-block mb-3"><Icon n="favorite" s={48} f={1} c={ROSE}/></div>
+          <h1 style={{fontFamily:'Great Vibes',fontSize:56,color:ROSE,lineHeight:1.1}}>The Heart</h1>
+          <p style={{fontFamily:'Inter',fontSize:13,color:SAGE,marginTop:6,letterSpacing:'0.05em'}}>Your forever love story</p>
+        </div>
+        <div className="glass rounded-3xl p-8 shadow-xl">
+          {mode==='join'?(
+            <div className="fade-in">
+              <p style={{fontFamily:'Great Vibes',fontSize:34,color:ROSE,textAlign:'center',marginBottom:4}}>Rejoin Your Story</p>
+              <p style={{fontFamily:'Inter',fontSize:13,color:SAGE,textAlign:'center',marginBottom:20}}>Enter the couple code your partner shared</p>
+              <input className="w-full text-center text-2xl px-4 py-3 rounded-xl mb-2 border tracking-widest" style={{fontFamily:'Noto Serif',fontWeight:700,background:'rgba(255,255,255,0.8)',borderColor:`${ROSE}40`,color:ROSE,textTransform:'uppercase',letterSpacing:'0.2em'}} placeholder="ABC123" value={code} onChange={e=>{setCode(e.target.value.toUpperCase().slice(0,8));setErr('')}} maxLength={8}/>
+              {err&&<p style={{fontFamily:'Inter',fontSize:12,color:ROSE,textAlign:'center',marginBottom:8}}>{err}</p>}
+              <button onClick={handleJoin} disabled={loading} className="w-full py-4 rounded-2xl text-sm font-semibold text-white mt-3 transition-all active:scale-95 disabled:opacity-60" style={{fontFamily:'Inter',background:ROSE,boxShadow:`0 8px 24px ${ROSE}40`}}>
+                {loading?'Connecting...':'Join ♡'}
+              </button>
+              <button onClick={()=>{setMode(null);setErr('');setCode('')}} className="w-full py-3 mt-2 rounded-2xl text-sm" style={{fontFamily:'Inter',color:SAGE}}>← Back</button>
+            </div>
+          ):(
+            <div className="fade-in">
+              <p style={{fontFamily:'Great Vibes',fontSize:34,color:ROSE,textAlign:'center',marginBottom:4}}>Begin Together</p>
+              <p style={{fontFamily:'Inter',fontSize:13,color:SAGE,textAlign:'center',marginBottom:24}}>Start a new story or pick up where you left off</p>
+              <button onClick={onNew} className="w-full py-4 rounded-2xl text-sm font-semibold text-white mb-3 transition-all active:scale-95" style={{fontFamily:'Inter',background:ROSE,boxShadow:`0 8px 24px ${ROSE}40`}}>
+                <Icon n="add_circle" s={16} c="#fff"/> Start fresh — we're new here
+              </button>
+              <button onClick={()=>setMode('join')} className="w-full py-4 rounded-2xl text-sm font-semibold transition-all active:scale-95" style={{fontFamily:'Inter',background:BLUSH,color:ROSE}}>
+                <Icon n="key" s={16} c={ROSE}/> Enter couple code — rejoin my partner
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── Setup ─────────────────────────────────────────────────
+const Setup=({onDone})=>{
+  const [step,setStep]=useState(1);
+  const [d,setD]=useState({me:'',her:'',date:'',songTitle:'',songArtist:''});
+  const set=(k,v)=>setD(p=>({...p,[k]:v}));
+  const canNext=step===1?(d.me&&d.her):step===2?d.date:true;
+  const next=()=>canNext&&(step<3?setStep(s=>s+1):onDone(d));
+  const daysSince=d.date?Math.floor((Date.now()-new Date(d.date).getTime())/86400000):0;
+
+  return(
+    <div className="min-h-screen flex items-center justify-center p-6 watercolor-bg">
+      <div className="w-full max-w-sm fade-up">
+        <div className="text-center mb-8">
+          <div className="heartbeat inline-block mb-3"><Icon n="favorite" s={48} f={1} c={ROSE}/></div>
+          <h1 style={{fontFamily:'Great Vibes',fontSize:56,color:ROSE,lineHeight:1.1}}>The Heart</h1>
+          <p style={{fontFamily:'Inter',fontSize:13,color:SAGE,marginTop:6,letterSpacing:'0.05em'}}>Your forever love story</p>
+        </div>
+        <div className="glass rounded-3xl p-8 shadow-xl">
+          {/* Steps */}
+          <div className="flex gap-2 justify-center mb-8">
+            {[1,2,3].map(n=><div key={n} className="h-1.5 rounded-full transition-all" style={{width:n===step?36:12,background:n<=step?ROSE:`${SAGE}30`}}/>)}
+          </div>
+
+          {step===1&&<div className="fade-in">
+            <h2 style={{fontFamily:'Great Vibes',fontSize:34,color:ROSE,textAlign:'center',marginBottom:4}}>Two Hearts</h2>
+            <p style={{fontFamily:'Inter',fontSize:13,color:SAGE,textAlign:'center',marginBottom:20}}>Who are the lovers in this story?</p>
+            {[['me','Your name','e.g. Arjun'],['her','Her name','e.g. Priya']].map(([k,l,p])=>(
+              <div key={k}>
+                <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.1em',display:'block',marginBottom:4}}>{l}</label>
+                <input className="w-full text-lg px-4 py-3 rounded-xl mb-4 border" style={{fontFamily:'Noto Serif',background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} placeholder={p} value={d[k]} onChange={e=>set(k,e.target.value)} maxLength={50}/>
+              </div>
+            ))}
+          </div>}
+
+          {step===2&&<div className="fade-in">
+            <h2 style={{fontFamily:'Great Vibes',fontSize:34,color:ROSE,textAlign:'center',marginBottom:4}}>The Beginning</h2>
+            <p style={{fontFamily:'Inter',fontSize:13,color:SAGE,textAlign:'center',marginBottom:20}}>When did your story begin?</p>
+            <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.1em',display:'block',marginBottom:4}}>Anniversary / First Date</label>
+            <input type="date" className="w-full px-4 py-3 rounded-xl mb-3 border" style={{fontFamily:'Noto Serif',fontSize:16,background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} value={d.date} onChange={e=>set('date',e.target.value)}/>
+            {daysSince>0&&<p style={{fontFamily:'Inter',fontSize:12,color:ROSE,textAlign:'center',fontStyle:'italic'}}>{daysSince.toLocaleString()} days of magic so far ♡</p>}
+          </div>}
+
+          {step===3&&<div className="fade-in">
+            <h2 style={{fontFamily:'Great Vibes',fontSize:34,color:ROSE,textAlign:'center',marginBottom:4}}>Your Song</h2>
+            <p style={{fontFamily:'Inter',fontSize:13,color:SAGE,textAlign:'center',marginBottom:20}}>The soundtrack to your love (optional)</p>
+            {[['songTitle','Song title','e.g. Perfect'],['songArtist','Artist','e.g. Ed Sheeran']].map(([k,l,p])=>(
+              <div key={k}>
+                <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.1em',display:'block',marginBottom:4}}>{l}</label>
+                <input className="w-full text-lg px-4 py-3 rounded-xl mb-4 border" style={{fontFamily:'Noto Serif',background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} placeholder={p} value={d[k]} onChange={e=>set(k,e.target.value)} maxLength={50}/>
+              </div>
+            ))}
+          </div>}
+
+          <div className="flex gap-3 mt-2">
+            {step>1&&<button onClick={()=>setStep(s=>s-1)} className="flex-1 py-3 rounded-full text-sm font-semibold border transition-all" style={{fontFamily:'Inter',borderColor:`${ROSE}30`,color:ROSE}}>Back</button>}
+            <button onClick={next} className="flex-1 py-3 rounded-full text-sm font-semibold text-white transition-all active:scale-95" style={{fontFamily:'Inter',background:canNext?ROSE:`${ROSE}40`,boxShadow:canNext?`0 8px 24px ${ROSE}40`:'none'}}>
+              {step===3?'Begin Our Story ♡':'Continue →'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── Heart (Dashboard) ─────────────────────────────────────
+const Heart=({cfg,memories,letters,notes,go,setOverlay,onSaveNote,onDeleteNote})=>{
+  const [t,setT]=useState(elapsed(cfg.date));
+  const [ms,setMs]=useState(nextMilestone(cfg.date));
+  const [showNoteForm,setShowNoteForm]=useState(false);
+  const [noteText,setNoteText]=useState('');
+  const [noteAuthor,setNoteAuthor]=useState(cfg.me);
+  useEffect(()=>{
+    const iv=setInterval(()=>{setT(elapsed(cfg.date));setMs(nextMilestone(cfg.date))},1000);
+    return()=>clearInterval(iv);
+  },[cfg.date]);
+
+  const today=new Date();
+  const onThisDay=memories.filter(m=>{
+    if(!m.date)return false;
+    const d=new Date(m.date+'T00:00:00');
+    return d.getMonth()===today.getMonth()&&d.getDate()===today.getDate()&&d.getFullYear()!==today.getFullYear();
+  });
+
+  const newUnlocked=letters.filter(l=>{
+    if(!l.unlockDate)return false;
+    const u=new Date(l.unlockDate);
+    return u<=new Date()&&u>new Date(Date.now()-86400000*2);
+  });
+
+  const doneCount=0;
+  const orbs=[{i:'timeline',l:'Thread',s:'thread'},{i:'auto_stories',l:'Vault',s:'vault'},{i:'explore',l:'Dreams',s:'future'},{i:'person',l:'Profile',s:'profile'}];
+
+  return(
+    <div className="min-h-screen pb-28 watercolor-bg">
+      <header className="flex items-center justify-between p-5">
+        <button onClick={()=>go('profile')} className="size-10 organic-blob glass flex items-center justify-center"><Icon n="menu" s={20} c={SAGE}/></button>
+        <h2 style={{fontFamily:'Great Vibes',fontSize:28,color:ROSE}}>The Heart</h2>
+        <button onClick={()=>go('profile')} className="size-10 organic-blob glass flex items-center justify-center"><Icon n="settings" s={20} c={SAGE}/></button>
+      </header>
+
+      <main className="flex flex-col items-center px-5">
+        {/* Unlock alert */}
+        {newUnlocked.length>0&&(
+          <div className="w-full max-w-sm mb-4 fade-up">
+            <div className="rounded-2xl px-5 py-4 flex items-center gap-3" style={{background:`${ROSE}12`,border:`1px solid ${ROSE}25`}}>
+              <Icon n="lock_open" s={20} c={ROSE}/>
+              <div className="flex-1">
+                <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:13,color:'#2d1a1a'}}>A letter just unlocked! 💌</p>
+                <p style={{fontFamily:'Inter',fontSize:11,color:SAGE,marginTop:2}}>Check The Vault for a surprise</p>
+              </div>
+              <button onClick={()=>go('vault')} style={{fontFamily:'Inter',fontSize:12,fontWeight:700,color:ROSE}}>Open →</button>
+            </div>
+          </div>
+        )}
+
+        {/* Big day counter */}
+        <div className="relative mb-4 text-center">
+          <div className="absolute inset-0 rounded-full" style={{background:`${ROSE}06`,filter:'blur(50px)',transform:'scale(2)'}}/>
+          <p style={{fontFamily:'Great Vibes',fontSize:96,color:ROSE,lineHeight:1,position:'relative',zIndex:1}}>{t.days.toLocaleString()}</p>
+          <p style={{fontFamily:'Great Vibes',fontSize:38,color:`${ROSE}70`,marginTop:-8,position:'relative',zIndex:1}}>Days Together</p>
+        </div>
+
+        {/* H:M:S */}
+        <div className="flex gap-3 mb-3">
+          {[{v:t.hours,l:'Hours'},{v:t.mins,l:'Mins'},{v:t.secs,l:'Secs'}].map(({v,l})=>(
+            <div key={l} className="glass rounded-2xl px-4 py-3 text-center" style={{minWidth:72}}>
+              <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:22,color:'#2d1a1a'}}>{String(v).padStart(2,'0')}</p>
+              <p style={{fontFamily:'Inter',fontSize:10,textTransform:'uppercase',letterSpacing:'0.1em',color:SAGE,marginTop:2}}>{l}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mb-8" style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:13,color:SAGE}}>Since {fmtDate(cfg.date)}</p>
+
+        {/* 4 orbs */}
+        <div className="grid grid-cols-4 gap-4 w-full max-w-sm mb-5">
+          {orbs.map(o=>(
+            <button key={o.s} onClick={()=>go(o.s)} className="flex flex-col items-center gap-2">
+              <div className="size-16 organic-blob glass flex items-center justify-center shadow-sm transition-transform active:scale-90">
+                <Icon n={o.i} f={1} s={28} c={ROSE}/>
+              </div>
+              <span style={{fontFamily:'Inter',fontSize:10,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.1em',color:SAGE}}>{o.l}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Next milestone */}
+        <div className="w-full max-w-sm glass rounded-2xl p-5 flex items-center justify-between mb-4 shadow-sm">
+          <div className="flex items-center gap-3">
+            <div className="size-12 organic-blob flex items-center justify-center" style={{background:`${ROSE}15`}}><Icon n="emoji_events" s={22} f={1} c={ROSE}/></div>
+            <div>
+              <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:13,color:'#2d1a1a'}}>Next Milestone</p>
+              <p style={{fontFamily:'Inter',fontSize:11,color:SAGE,marginTop:2}}>{ms.label}</p>
+            </div>
+          </div>
+          <div className="text-right">
+            <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:26,color:ROSE,lineHeight:1}}>{ms.left}</p>
+            <p style={{fontFamily:'Inter',fontSize:10,textTransform:'uppercase',letterSpacing:'0.05em',color:`${SAGE}bb`}}>days away</p>
+          </div>
+        </div>
+
+        {/* Our song */}
+        {cfg.songTitle&&(
+          <div className="w-full max-w-sm glass rounded-2xl p-5 flex items-center gap-4 mb-4 shadow-sm">
+            <div className="size-12 organic-blob flex items-center justify-center heartbeat" style={{background:`${ROSE}15`}}><Icon n="music_note" s={22} f={1} c={ROSE}/></div>
+            <div className="flex-1 min-w-0">
+              <p style={{fontFamily:'Inter',fontSize:10,textTransform:'uppercase',letterSpacing:'0.1em',color:SAGE}}>Our Song</p>
+              <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:14,color:'#2d1a1a',marginTop:2,overflow:'hidden',whiteSpace:'nowrap',textOverflow:'ellipsis'}}>{cfg.songTitle}</p>
+              {cfg.songArtist&&<p style={{fontFamily:'Inter',fontSize:12,color:SAGE}}>by {cfg.songArtist}</p>}
+            </div>
+            <Icon n="favorite" s={18} f={1} c={`${ROSE}40`}/>
+          </div>
+        )}
+
+        {/* On This Day */}
+        {onThisDay.length>0&&(
+          <div className="w-full max-w-sm mb-4">
+            <p className="text-center mb-3" style={{fontFamily:'Great Vibes',fontSize:26,color:`${ROSE}90`}}>On This Day...</p>
+            {onThisDay.slice(0,2).map(m=>(
+              <div key={m.id} className="glass rounded-2xl p-4 flex gap-3 items-center mb-2 cursor-pointer" onClick={()=>setOverlay({type:'viewMemory',item:m})}>
+                {m.imageUrl?<img src={m.imageUrl} className="size-12 rounded-xl object-cover flex-shrink-0" onError={e=>e.target.style.display='none'}/>:
+                  <div className="size-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{background:BLUSH}}><Icon n="photo" s={20} c={ROSE}/></div>}
+                <div className="flex-1 min-w-0">
+                  <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:13,color:'#2d1a1a',overflow:'hidden',whiteSpace:'nowrap',textOverflow:'ellipsis'}}>{m.title}</p>
+                  <p style={{fontFamily:'Inter',fontSize:11,color:SAGE,marginTop:2}}>{fmtDate(m.date)}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-3 w-full max-w-sm pb-2">
+          {[{n:memories.length,l:'Memories',i:'photo_library'},{n:letters.filter(l=>!isLocked(l)).length,l:'Letters',i:'mail'},{n:letters.filter(l=>isLocked(l)).length,l:'Sealed',i:'lock'}].map(s=>(
+            <div key={s.l} className="glass rounded-2xl p-4 text-center">
+              <Icon n={s.i} s={18} f={1} c={`${ROSE}70`}/>
+              <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:24,color:'#2d1a1a',marginTop:4}}>{s.n}</p>
+              <p style={{fontFamily:'Inter',fontSize:10,textTransform:'uppercase',letterSpacing:'0.08em',color:SAGE}}>{s.l}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Shared Notes */}
+        <div className="w-full max-w-sm mt-6">
+          <div className="flex items-center justify-between mb-3 px-1">
+            <p style={{fontFamily:'Great Vibes',fontSize:28,color:`${ROSE}90`}}>Shared Notes</p>
+            <button onClick={()=>setShowNoteForm(true)} className="size-9 rounded-full flex items-center justify-center transition-all active:scale-90" style={{background:`${ROSE}15`}}>
+              <Icon n="add" s={18} c={ROSE}/>
+            </button>
+          </div>
+
+          {showNoteForm&&(
+            <div className="glass rounded-2xl p-5 mb-3 fade-in" style={{border:`1px solid ${ROSE}18`}}>
+              <textarea className="w-full px-4 py-3 rounded-xl border resize-none mb-3" style={{fontFamily:'Noto Serif',fontSize:14,background:'rgba(255,255,255,0.8)',borderColor:`${ROSE}30`,color:'#2d1a1a',minHeight:80}} placeholder="Write a quick note..." value={noteText} onChange={e=>setNoteText(e.target.value)} autoFocus maxLength={1000}/>
+              <label style={{fontFamily:'Inter',fontSize:10,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:6}}>From</label>
+              <div className="flex gap-2 mb-4">
+                {[cfg.me,cfg.her].map(n=><button key={n} onClick={()=>setNoteAuthor(n)} className="flex-1 py-2 rounded-full text-xs font-semibold transition-all" style={{fontFamily:'Inter',background:noteAuthor===n?ROSE:BLUSH,color:noteAuthor===n?'#fff':ROSE}}>{n}</button>)}
+              </div>
+              <div className="flex gap-2">
+                <button onClick={()=>{setShowNoteForm(false);setNoteText('')}} className="flex-1 py-2.5 rounded-full text-sm font-semibold" style={{fontFamily:'Inter',background:BLUSH,color:ROSE}}>Cancel</button>
+                <button onClick={()=>{if(noteText.trim()){onSaveNote({text:noteText,author:noteAuthor});setNoteText('');setShowNoteForm(false)}}} className="flex-1 py-2.5 rounded-full text-sm font-semibold text-white" style={{fontFamily:'Inter',background:ROSE}}>Save</button>
+              </div>
+            </div>
+          )}
+
+          {notes.length===0&&!showNoteForm&&(
+            <div className="glass rounded-2xl p-5 text-center" style={{border:`1px dashed ${ROSE}20`}}>
+              <Icon n="sticky_note_2" s={28} c={`${ROSE}40`}/>
+              <p style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:13,color:`${SAGE}99`,marginTop:8}}>Leave little notes for each other...</p>
+            </div>
+          )}
+
+          {notes.slice(0,6).map(note=>(
+            <div key={note.id} className="glass rounded-2xl p-4 mb-2 fade-up" style={{border:`1px solid rgba(255,255,255,0.6)`}}>
+              <div className="flex items-start gap-3">
+                <div className="size-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{background:`${ROSE}15`}}>
+                  <Icon n="sticky_note_2" s={16} f={1} c={ROSE}/>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p style={{fontFamily:'Noto Serif',fontSize:13,lineHeight:1.6,color:'#2d1a1a',whiteSpace:'pre-wrap'}}>{note.text}</p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <span style={{fontFamily:'Inter',fontSize:10,color:ROSE,fontWeight:600}}>— {note.author}</span>
+                    <span style={{fontFamily:'Inter',fontSize:10,color:`${SAGE}88`}}>{note.date}</span>
+                  </div>
+                </div>
+                <button onClick={()=>onDeleteNote(note.id)} style={{opacity:0.3,transition:'opacity 0.2s'}} onMouseEnter={e=>e.currentTarget.style.opacity=0.7} onMouseLeave={e=>e.currentTarget.style.opacity=0.3}>
+                  <Icon n="close" s={14} c={SAGE}/>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+};
+
+// ── Thread (Timeline) ─────────────────────────────────────
+const Thread=({memories,cfg,setOverlay})=>{
+  const [search,setSearch]=useState('');
+  const [tag,setTag]=useState('all');
+  const [surprise,setSurprise]=useState(null);
+
+  const filtered=memories.filter(m=>{
+    const ms=!search||[m.title,m.caption].join(' ').toLowerCase().includes(search.toLowerCase());
+    const mt=tag==='all'||m.tags?.includes(tag);
+    return ms&&mt;
+  });
+
+  const byYear=filtered.reduce((acc,m)=>{
+    const yr=m.date?new Date(m.date+'T00:00:00').getFullYear():'Timeless';
+    (acc[yr]=acc[yr]||[]).push(m);
+    return acc;
+  },{});
+  const years=Object.keys(byYear).sort((a,b)=>b-a);
+
+  const doSurprise=()=>{
+    if(!memories.length)return;
+    setSurprise(memories[Math.floor(Math.random()*memories.length)]);
+  };
+
+  return(
+    <div className="min-h-screen pb-28 watercolor-thread">
+      <header className="sticky top-0 z-20 px-5 py-4 flex items-center gap-3" style={{background:'rgba(253,251,247,0.92)',backdropFilter:'blur(14px)',borderBottom:`1px solid ${ROSE}15`}}>
+        <div className="flex-1 text-center">
+          <h2 style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:18,color:'#2d1a1a'}}>The Thread</h2>
+          <p style={{fontFamily:'Inter',fontSize:10,textTransform:'uppercase',letterSpacing:'0.15em',color:`${ROSE}80`}}>{memories.length} Memories</p>
+        </div>
+        <button onClick={doSurprise} className="size-10 rounded-full flex items-center justify-center transition-all active:scale-90" style={{background:`${ROSE}15`}}>
+          <Icon n="shuffle" s={18} c={ROSE}/>
+        </button>
+      </header>
+
+      {/* Search */}
+      <div className="px-5 pt-4 pb-2">
+        <div className="relative">
+          <Icon n="search" s={18} c={SAGE} cls="absolute left-3 pointer-events-none" style={{top:'50%',transform:'translateY(-50%)'}}/>
+          <input className="w-full pl-9 pr-4 py-2.5 rounded-full border" style={{fontFamily:'Inter',fontSize:13,background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}20`,color:'#2d1a1a'}} placeholder="Search memories..." value={search} onChange={e=>setSearch(e.target.value)}/>
+        </div>
+      </div>
+
+      {/* Tags */}
+      <div className="flex gap-2 px-5 py-3 overflow-x-auto scrollbar-hide">
+        <button onClick={()=>setTag('all')} className="tag flex-shrink-0" style={{background:tag==='all'?ROSE:BLUSH,color:tag==='all'?'#fff':ROSE}}>All</button>
+        {TAGS.map(t=>(
+          <button key={t} onClick={()=>setTag(tag===t?'all':t)} className="tag flex-shrink-0 whitespace-nowrap" style={{background:tag===t?(TAGCOLORS[t]||ROSE):BLUSH,color:tag===t?'#fff':ROSE}}>{t}</button>
+        ))}
+      </div>
+
+      <main className="px-5">
+        {!filtered.length&&(
+          <div className="text-center py-20">
+            <Icon n="photo_library" s={48} c={`${ROSE}35`}/>
+            <p style={{fontFamily:'Great Vibes',fontSize:28,color:`${ROSE}55`,marginTop:14}}>{!memories.length?'Your story awaits...':'Nothing found'}</p>
+          </div>
+        )}
+
+        {years.map(yr=>(
+          <div key={yr}>
+            <div className="flex items-center gap-3 my-5">
+              <div className="flex-1 h-px" style={{background:`${ROSE}18`}}/>
+              <span style={{fontFamily:'Great Vibes',fontSize:26,color:`${ROSE}65`}}>{yr}</span>
+              <div className="flex-1 h-px" style={{background:`${ROSE}18`}}/>
+            </div>
+            <div className="relative">
+              <div className="absolute left-[7px] top-3 bottom-3 w-0.5" style={{background:`linear-gradient(to bottom,${ROSE}15,${ROSE}35,${ROSE}15)`}}/>
+              {byYear[yr].map((m,i)=>(
+                <div key={m.id} className="relative pl-8 mb-12 fade-up" style={{animationDelay:`${i*0.06}s`}}>
+                  <div className="absolute left-0 top-2.5 size-3.5 rounded-full border-2" style={{background:ROSE,borderColor:'#fdfbf7',boxShadow:`0 0 10px ${ROSE}55`}}/>
+                  <div className="stain px-2 -mt-3 mb-2">
+                    <span style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:12,color:`${ROSE}75`}}>
+                      {m.date?new Date(m.date+'T00:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}):''}
+                    </span>
+                    <h3 style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:20,color:'#2d1a1a'}}>{m.title}</h3>
+                  </div>
+                  <div className="bg-white shadow-xl cursor-pointer transition-transform hover:-translate-y-1"
+                    style={{borderRadius:'60% 40% 70% 30% / 40% 50% 60% 50%',padding:20,border:`1px solid ${ROSE}08`,transform:`rotate(${i%2===0?'-1':'1'}deg)`,boxShadow:`0 8px 32px ${ROSE}0e`}}
+                    onClick={()=>setOverlay({type:'viewMemory',item:m})}>
+                    {m.imageUrl&&<div className="w-full aspect-video mb-4 overflow-hidden vignette rounded-xl"><img src={m.imageUrl} className="w-full h-full object-cover" onError={e=>e.target.style.display='none'}/></div>}
+                    {m.caption&&<div className="stain p-3 rounded-xl"><p style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:13,lineHeight:1.7,color:'#4a2a2a'}}>"{m.caption}"</p></div>}
+                    {m.tags?.length>0&&<div className="flex flex-wrap gap-1.5 mt-3">{m.tags.map(t=><span key={t} className="tag" style={{background:BLUSH,color:ROSE}}>{t}</span>)}</div>}
+                    {m.addedBy&&<p style={{fontFamily:'Inter',fontSize:11,color:SAGE,marginTop:8}}>— {m.addedBy}</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </main>
+
+      {/* FAB */}
+      <button onClick={()=>setOverlay({type:'composeMemory'})} className="fixed bottom-24 right-5 size-14 text-white flex items-center justify-center shadow-2xl transition-all active:scale-95 z-30" style={{background:ROSE,borderRadius:'40% 60% 50% 50% / 50% 40% 60% 50%',filter:`drop-shadow(0 8px 18px ${ROSE}55)`}}>
+        <Icon n="add" s={28}/>
+      </button>
+
+      {/* Surprise modal */}
+      {surprise&&(
+        <div className="fixed inset-0 z-50 flex items-end justify-center p-4" style={{background:'rgba(45,26,26,0.5)',backdropFilter:'blur(5px)'}} onClick={()=>setSurprise(null)}>
+          <div className="w-full max-w-sm bg-white rounded-3xl p-6 slide-up" onClick={e=>e.stopPropagation()}>
+            <p className="text-center mb-4" style={{fontFamily:'Great Vibes',fontSize:32,color:ROSE}}>A Surprise Memory 🎲</p>
+            {surprise.imageUrl&&<img src={surprise.imageUrl} className="w-full rounded-2xl mb-3 max-h-44 object-cover" onError={e=>e.target.style.display='none'}/>}
+            <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:18,color:'#2d1a1a'}}>{surprise.title}</p>
+            {surprise.date&&<p style={{fontFamily:'Inter',fontSize:12,color:SAGE,marginTop:3}}>{fmtDate(surprise.date)}</p>}
+            {surprise.caption&&<p style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:13,lineHeight:1.7,color:'#4a2a2a',marginTop:8}}>"{surprise.caption}"</p>}
+            <div className="flex gap-3 mt-5">
+              <button onClick={()=>setSurprise(null)} className="flex-1 py-3 rounded-full text-sm font-semibold" style={{fontFamily:'Inter',background:BLUSH,color:ROSE}}>Close</button>
+              <button onClick={()=>{setOverlay({type:'viewMemory',item:surprise});setSurprise(null)}} className="flex-1 py-3 rounded-full text-sm font-semibold text-white" style={{fontFamily:'Inter',background:ROSE}}>View Full</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ── Vault ─────────────────────────────────────────────────
+const Vault=({letters,setOverlay})=>{
+  const [filter,setFilter]=useState('all');
+  const TYPE_ICONS={
+    'Love Letter':'favorite','Rainy Day Note':'water_drop',
+    'Anniversary':'cake','Future Self':'schedule','Just Because':'auto_awesome'
+  };
+
+  const sorted=[...letters].sort((a,b)=>{
+    const al=isLocked(a),bl=isLocked(b);
+    if(al!==bl)return al?1:-1;
+    return new Date(b.createdAt)-new Date(a.createdAt);
+  });
+  const filtered=sorted.filter(l=>filter==='all'||(filter==='unlocked'&&!isLocked(l))||(filter==='locked'&&isLocked(l)));
+
+  return(
+    <div className="min-h-screen pb-28 watercolor-vault">
+      <header className="pt-10 pb-6 text-center">
+        <h1 style={{fontFamily:'Great Vibes',fontSize:72,color:ROSE}}>The Vault</h1>
+        <p style={{fontFamily:'Inter',fontSize:11,textTransform:'uppercase',letterSpacing:'0.2em',color:SAGE,marginTop:4}}>Letters preserved in time</p>
+      </header>
+
+      {/* Filter */}
+      <div className="flex justify-center gap-2 px-5 mb-7">
+        {[['all','All'],['unlocked','Unlocked'],['locked','Sealed']].map(([v,l])=>(
+          <button key={v} onClick={()=>setFilter(v)} className="px-5 py-2 rounded-full text-xs font-semibold uppercase transition-all" style={{fontFamily:'Inter',letterSpacing:'0.08em',background:filter===v?ROSE:BLUSH,color:filter===v?'#fff':ROSE}}>{l}</button>
+        ))}
+      </div>
+
+      <main className="max-w-2xl mx-auto px-5 pb-6">
+        {!filtered.length&&(
+          <div className="text-center py-20">
+            <Icon n="auto_stories" s={48} c={`${ROSE}35`}/>
+            <p style={{fontFamily:'Great Vibes',fontSize:28,color:`${ROSE}55`,marginTop:14}}>{!letters.length?'No letters yet...':'Nothing here'}</p>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {filtered.map(l=>{
+            const locked=isLocked(l);
+            const days=daysToUnlock(l);
+            return(
+              <div key={l.id} className={locked?'':'cursor-pointer'} onClick={()=>!locked&&setOverlay({type:'readLetter',item:l})}>
+                <div className="glass rounded-2xl p-8 h-72 flex flex-col items-center justify-center text-center relative overflow-hidden transition-all" style={{filter:locked?'grayscale(0.4)':'',opacity:locked?0.82:1,boxShadow:!locked?`0 8px 32px ${ROSE}12`:undefined}}>
+                  <div className="absolute inset-0 rounded-2xl" style={{background:`${ROSE}04`}}/>
+                  <div className="size-14 rounded-full flex items-center justify-center mx-auto mb-4 relative z-10" style={{background:locked?'rgba(255,255,255,0.5)':`${ROSE}18`}}>
+                    <Icon n={locked?'lock':TYPE_ICONS[l.type]||'mail'} s={26} f={locked?0:1} c={locked?`${SAGE}99`:ROSE}/>
+                  </div>
+                  <h3 className="relative z-10 mb-1" style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:17,color:locked?'#9a8888':'#2d1a1a'}}>{l.title}</h3>
+                  {l.author&&<p className="relative z-10 mb-2" style={{fontFamily:'Inter',fontSize:11,color:SAGE}}>from {l.author}</p>}
+                  {locked?(
+                    <div className="relative z-10 mt-3">
+                      <p style={{fontFamily:'Inter',fontSize:11,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.1em',color:ROSE}}>{days>0?`Opens in ${days} days`:'Sealed'}</p>
+                      {l.unlockDate&&<p style={{fontFamily:'Inter',fontSize:10,color:SAGE,marginTop:3}}>{fmtDate(l.unlockDate)}</p>}
+                    </div>
+                  ):(
+                    <div className="relative z-10">
+                      <p style={{fontFamily:'Inter',fontSize:10,textTransform:'uppercase',letterSpacing:'0.1em',color:`${ROSE}70`,marginBottom:14}}>{l.createdAt}</p>
+                      <div className="text-white text-xs font-bold uppercase tracking-widest px-7 py-2 rounded-full" style={{fontFamily:'Inter',background:ROSE,boxShadow:`0 5px 18px ${ROSE}45`}}>Read Me</div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex justify-center mt-10">
+          <button onClick={()=>setOverlay({type:'composeLetter'})} className="glass rounded-full px-8 py-4 flex items-center gap-4 transition-all active:scale-95" style={{border:`1px solid ${ROSE}18`}}>
+            <span style={{fontFamily:'Inter',fontSize:12,textTransform:'uppercase',letterSpacing:'0.18em',color:SAGE}}>Seal a new letter</span>
+            <div className="size-8 rounded-full flex items-center justify-center text-white" style={{background:ROSE}}><Icon n="add" s={18}/></div>
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+// ── Future / Dreams ───────────────────────────────────────
+const Future=({bucket,setBucket})=>{
+  const [showForm,setShowForm]=useState(false);
+  const [form,setForm]=useState({text:'',cat:BUCKET_CATS[0]});
+  const [filter,setFilter]=useState('all');
+  const [confetti,setConfetti]=useState([]);
+
+  const add=()=>{
+    if(!form.text.trim())return;
+    const item={id:Date.now(),text:form.text,cat:form.cat,done:false,doneDate:null};
+    const u=[item,...bucket];
+    setBucket(u);store('heart-bucket',u);
+    setForm({text:'',cat:BUCKET_CATS[0]});setShowForm(false);
+  };
+
+  const toggle=(id)=>{
+    const u=bucket.map(b=>b.id===id?{...b,done:!b.done,doneDate:!b.done?new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):null}:b);
+    setBucket(u);store('heart-bucket',u);
+    if(!bucket.find(b=>b.id===id)?.done){
+      const c=Array.from({length:14},(_,i)=>({id:Date.now()+i,x:Math.random()*100,delay:Math.random()*0.4,col:[ROSE,'#f5c2c2','#d4a96a',SAGE][i%4]}));
+      setConfetti(c);setTimeout(()=>setConfetti([]),2200);
+    }
+  };
+
+  const del=(id)=>{const u=bucket.filter(b=>b.id!==id);setBucket(u);store('heart-bucket',u)};
+
+  const filtered=bucket.filter(b=>filter==='all'||(filter==='done'&&b.done)||(filter==='todo'&&!b.done)||b.cat===filter);
+  const done=bucket.filter(b=>b.done).length;
+
+  return(
+    <div className="min-h-screen pb-28" style={{background:BG}}>
+      {confetti.map(c=>(
+        <div key={c.id} className="fixed pointer-events-none z-50" style={{left:`${c.x}%`,top:'-10px',width:8,height:8,borderRadius:'50%',background:c.col,animation:`confettiFall 1.9s ${c.delay}s ease-in forwards`}}/>
+      ))}
+
+      <div style={{background:'radial-gradient(circle at 50% 0%,rgba(252,228,236,0.8),transparent 55%)'}}>
+        <header className="pt-10 pb-5 px-5 text-center">
+          <h1 style={{fontFamily:'Great Vibes',fontSize:52,color:ROSE}}>Our Dreams</h1>
+          <p style={{fontFamily:'Inter',fontSize:11,textTransform:'uppercase',letterSpacing:'0.15em',color:SAGE,marginTop:4}}>Things to do, see & create together</p>
+          {bucket.length>0&&(
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mt-4" style={{background:BLUSH}}>
+              <Icon n="check_circle" s={15} f={1} c={ROSE}/>
+              <span style={{fontFamily:'Inter',fontSize:11,fontWeight:600,color:'#2d1a1a'}}>{done} of {bucket.length} completed</span>
+            </div>
+          )}
+        </header>
+      </div>
+
+      {/* Filter pills */}
+      <div className="flex gap-2 px-5 pb-4 overflow-x-auto scrollbar-hide pt-2">
+        {[['all','All'],['todo','To Do'],['done','Done ✓'],...BUCKET_CATS.map(c=>[c,c])].map(([v,l])=>(
+          <button key={v} onClick={()=>setFilter(v)} className="tag flex-shrink-0 whitespace-nowrap transition-all" style={{background:filter===v?ROSE:BLUSH,color:filter===v?'#fff':ROSE}}>{l}</button>
+        ))}
+      </div>
+
+      <main className="px-5">
+        {!filtered.length&&!showForm&&(
+          <div className="text-center py-16">
+            <Icon n="explore" s={48} c={`${ROSE}35`}/>
+            <p style={{fontFamily:'Great Vibes',fontSize:28,color:`${ROSE}55`,marginTop:14}}>Dream big together...</p>
+          </div>
+        )}
+
+        {filtered.map((item,i)=>(
+          <div key={item.id} className="mb-3 fade-up" style={{animationDelay:`${i*0.04}s`}}>
+            <div className="glass rounded-2xl p-4 flex items-center gap-4" style={{border:`1px solid ${item.done?`${ROSE}28`:'rgba(255,255,255,0.6)'}`}}>
+              <button onClick={()=>toggle(item.id)} className="size-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all" style={{background:item.done?ROSE:BLUSH,border:`2px solid ${item.done?ROSE:`${ROSE}40`}`}}>
+                {item.done&&<Icon n="check" s={16} c="#fff"/>}
+              </button>
+              <div className="flex-1 min-w-0">
+                <p style={{fontFamily:'Noto Serif',fontSize:14,fontWeight:500,color:item.done?SAGE:'#2d1a1a',textDecoration:item.done?'line-through':'none'}}>{item.text}</p>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span style={{fontFamily:'Inter',fontSize:10,color:SAGE}}>{item.cat}</span>
+                  {item.done&&item.doneDate&&<span style={{fontFamily:'Inter',fontSize:10,color:`${ROSE}80`}}>✓ {item.doneDate}</span>}
+                </div>
+              </div>
+              <button onClick={()=>del(item.id)} style={{opacity:0.3,transition:'opacity 0.2s'}} onMouseEnter={e=>e.target.style.opacity=0.7} onMouseLeave={e=>e.target.style.opacity=0.3}>
+                <Icon n="close" s={16} c={SAGE}/>
+              </button>
+            </div>
+          </div>
+        ))}
+
+        {showForm?(
+          <div className="glass rounded-2xl p-5 mt-4 fade-in" style={{border:`1px solid ${ROSE}18`}}>
+            <p style={{fontFamily:'Great Vibes',fontSize:28,color:ROSE,marginBottom:14}}>Add a Dream</p>
+            <input className="w-full px-4 py-3 rounded-xl mb-3 border" style={{fontFamily:'Noto Serif',fontSize:14,background:'rgba(255,255,255,0.8)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} placeholder="We should..." value={form.text} onChange={e=>setForm(p=>({...p,text:e.target.value}))} autoFocus maxLength={500}/>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {BUCKET_CATS.map(c=><button key={c} onClick={()=>setForm(p=>({...p,cat:c}))} className="tag transition-all" style={{background:form.cat===c?ROSE:BLUSH,color:form.cat===c?'#fff':ROSE}}>{c}</button>)}
+            </div>
+            <div className="flex gap-3">
+              <button onClick={()=>setShowForm(false)} className="flex-1 py-2.5 rounded-full text-sm font-semibold" style={{fontFamily:'Inter',background:BLUSH,color:ROSE}}>Cancel</button>
+              <button onClick={add} className="flex-1 py-2.5 rounded-full text-sm font-semibold text-white" style={{fontFamily:'Inter',background:ROSE}}>Add ✨</button>
+            </div>
+          </div>
+        ):(
+          <button onClick={()=>setShowForm(true)} className="w-full mt-4 py-4 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 transition-all" style={{fontFamily:'Inter',background:BLUSH,color:ROSE,border:`2px dashed ${ROSE}28`}}>
+            <Icon n="add" s={18} c={ROSE}/> Add a Dream Together
+          </button>
+        )}
+      </main>
+    </div>
+  );
+};
+
+// ── Profile ───────────────────────────────────────────────
+const Profile=({cfg,setCfg,memories,letters,bucket,notes,onImport})=>{
+  const [editing,setEditing]=useState(false);
+  const [form,setForm]=useState(cfg);
+  const [importMsg,setImportMsg]=useState('');
+  const importRef=useRef(null);
+  const saveEdit=()=>{store('heart-config',form);setCfg(form);setEditing(false)};
+
+  const exportData=()=>{
+    const data={config:cfg,memories,letters,bucket,notes,exportedAt:new Date().toISOString()};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=`the-heart-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();URL.revokeObjectURL(url);
+  };
+
+  const importData=(e)=>{
+    const file=e.target.files?.[0];
+    if(!file)return;
+    if(file.size>50*1024*1024){setImportMsg('File too large (max 50MB)');e.target.value='';return}
+    const reader=new FileReader();
+    reader.onload=(ev)=>{
+      try{
+        const data=JSON.parse(ev.target.result);
+        const cfg=validateConfig(data.config);
+        if(!cfg){setImportMsg('Invalid backup file');return}
+        const clean={
+          config:cfg,
+          memories:validateArray(data.memories).map(sanitizeMemory).filter(Boolean),
+          letters:validateArray(data.letters).map(sanitizeLetter).filter(Boolean),
+          bucket:validateArray(data.bucket).map(sanitizeBucket).filter(Boolean),
+          notes:validateArray(data.notes).map(sanitizeNote).filter(Boolean)
+        };
+        onImport(clean);setImportMsg('Data restored successfully!')
+      }catch(err){setImportMsg('Could not read file')}
+    };
+    reader.readAsText(file);
+    e.target.value='';
+  };
+
+  return(
+    <div className="min-h-screen pb-28 watercolor-bg px-5 pt-10">
+      <div className="text-center mb-8">
+        <div className="heartbeat inline-block mb-3"><Icon n="favorite" s={40} f={1} c={ROSE}/></div>
+        <h1 style={{fontFamily:'Great Vibes',fontSize:44,color:ROSE}}>{cfg.me} &amp; {cfg.her}</h1>
+        <p style={{fontFamily:'Inter',fontSize:11,textTransform:'uppercase',letterSpacing:'0.1em',color:SAGE,marginTop:4}}>Since {fmtDate(cfg.date)}</p>
+      </div>
+
+      {editing?(
+        <div className="glass rounded-3xl p-6 mb-5 fade-in">
+          <p style={{fontFamily:'Great Vibes',fontSize:30,color:ROSE,marginBottom:16}}>Edit Profile</p>
+          {[['me','Your Name'],['her','Her Name'],['songTitle','Song Title'],['songArtist','Artist']].map(([k,l])=>(
+            <div key={k}>
+              <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:4}}>{l}</label>
+              <input className="w-full px-4 py-3 rounded-xl mb-3 border" style={{fontFamily:'Noto Serif',fontSize:14,background:'rgba(255,255,255,0.8)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} value={form[k]||''} onChange={e=>setForm(p=>({...p,[k]:e.target.value}))} maxLength={100}/>
+            </div>
+          ))}
+          <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:4}}>Start Date</label>
+          <input type="date" className="w-full px-4 py-3 rounded-xl mb-4 border" style={{fontFamily:'Noto Serif',fontSize:14,background:'rgba(255,255,255,0.8)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} value={form.date||''} onChange={e=>setForm(p=>({...p,date:e.target.value}))}/>
+          <div className="flex gap-3">
+            <button onClick={()=>setEditing(false)} className="flex-1 py-3 rounded-full text-sm font-semibold" style={{fontFamily:'Inter',background:BLUSH,color:ROSE}}>Cancel</button>
+            <button onClick={saveEdit} className="flex-1 py-3 rounded-full text-sm font-semibold text-white" style={{fontFamily:'Inter',background:ROSE}}>Save ♡</button>
+          </div>
+        </div>
+      ):(
+        <div className="space-y-3 mb-5">
+          {[{i:'person',l:'Your name',v:cfg.me},{i:'favorite',l:'Her name',v:cfg.her},{i:'calendar_month',l:'Together since',v:fmtDate(cfg.date)},cfg.songTitle&&{i:'music_note',l:'Your song',v:`${cfg.songTitle}${cfg.songArtist?' — '+cfg.songArtist:''}`}].filter(Boolean).map(item=>(
+            <div key={item.l} className="glass rounded-2xl p-5 flex items-center gap-4">
+              <div className="size-10 organic-blob flex items-center justify-center" style={{background:`${ROSE}15`}}><Icon n={item.i} s={18} f={1} c={ROSE}/></div>
+              <div>
+                <p style={{fontFamily:'Inter',fontSize:10,textTransform:'uppercase',letterSpacing:'0.1em',color:SAGE}}>{item.l}</p>
+                <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:14,color:'#2d1a1a',marginTop:2}}>{item.v}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {!editing&&<button onClick={()=>setEditing(true)} className="w-full py-4 rounded-2xl text-sm font-semibold text-white transition-all active:scale-95" style={{fontFamily:'Inter',background:ROSE,boxShadow:`0 8px 24px ${ROSE}40`}}>Edit Profile</button>}
+
+      {/* Data Backup */}
+      <div className="glass rounded-2xl p-5 mt-5">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="size-10 organic-blob flex items-center justify-center" style={{background:`${ROSE}15`}}><Icon n="key" s={18} f={1} c={ROSE}/></div>
+          <div>
+            <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:14,color:'#2d1a1a'}}>Couple Code</p>
+            <p style={{fontFamily:'Inter',fontSize:11,color:SAGE}}>Share with your partner to sync across devices</p>
+          </div>
+        </div>
+        <div className="rounded-2xl py-4 px-6 text-center mb-2" style={{background:`${ROSE}08`,border:`1px solid ${ROSE}20`}}>
+          <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:30,color:ROSE,letterSpacing:'0.25em'}}>{getCoupleCode()||'—'}</p>
+        </div>
+        {!sbReady()&&<p style={{fontFamily:'Inter',fontSize:11,color:SAGE,textAlign:'center',fontStyle:'italic'}}>Add Supabase keys to enable cloud sync</p>}
+      </div>
+
+      {/* Backup */}
+      <div className="glass rounded-2xl p-5 mt-3">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="size-10 organic-blob flex items-center justify-center" style={{background:`${ROSE}15`}}><Icon n="cloud_done" s={18} f={1} c={ROSE}/></div>
+          <div>
+            <p style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:14,color:'#2d1a1a'}}>Your Data</p>
+            <p style={{fontFamily:'Inter',fontSize:11,color:SAGE}}>Export or restore your love story</p>
+          </div>
+        </div>
+        <div className="flex gap-3">
+          <button onClick={exportData} className="flex-1 py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-all active:scale-95" style={{fontFamily:'Inter',background:BLUSH,color:ROSE}}>
+            <Icon n="download" s={16} c={ROSE}/> Export
+          </button>
+          <input ref={importRef} type="file" accept=".json" className="hidden" onChange={importData}/>
+          <button onClick={()=>importRef.current?.click()} className="flex-1 py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-all active:scale-95" style={{fontFamily:'Inter',background:BLUSH,color:ROSE}}>
+            <Icon n="upload" s={16} c={ROSE}/> Import
+          </button>
+        </div>
+        {importMsg&&<p className="text-center mt-3 fade-in" style={{fontFamily:'Inter',fontSize:12,color:ROSE,fontWeight:600}}>{importMsg}</p>}
+      </div>
+
+      <div className="glass rounded-2xl p-5 mt-5 text-center">
+        <p style={{fontFamily:'Great Vibes',fontSize:26,color:`${ROSE}55`,marginBottom:4}}>Made with love ♡</p>
+        <p style={{fontFamily:'Inter',fontSize:11,color:`${SAGE}80`}}>Your story, forever preserved</p>
+      </div>
+    </div>
+  );
+};
+
+// ── Compose Memory ────────────────────────────────────────
+const ComposeMemory=({cfg,onSave,onClose})=>{
+  const [f,setF]=useState({title:'',date:'',caption:'',imageUrl:'',tags:[],addedBy:cfg.me});
+  const [photoMode,setPhotoMode]=useState('upload');
+  const [uploading,setUploading]=useState(false);
+  const fileRef=useRef(null);
+  const s=(k,v)=>setF(p=>({...p,[k]:v}));
+  const tog=(t)=>s('tags',f.tags.includes(t)?f.tags.filter(x=>x!==t):[...f.tags,t]);
+
+  const handleFile=async(e)=>{
+    const file=e.target.files?.[0];
+    if(!file)return;
+    setUploading(true);
+    try{const data=await compressImage(file);s('imageUrl',data)}catch(err){}
+    setUploading(false);
+  };
+
+  return(
+    <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto watercolor-bg">
+      <header className="flex items-center justify-between px-5 py-4 sticky top-0 z-10" style={{background:'rgba(253,248,248,0.92)',backdropFilter:'blur(14px)'}}>
+        <button onClick={onClose} style={{color:`${ROSE}80`}}><Icon n="arrow_back_ios" s={22}/></button>
+        <h1 style={{fontFamily:'Great Vibes',fontSize:38,color:`${ROSE}cc`}}>New Memory</h1>
+        <button onClick={()=>f.title&&onSave({...f,imageUrl:sanitizeUrl(f.imageUrl)})} className="px-6 py-2 rounded-full text-white" style={{fontFamily:'Great Vibes',fontSize:24,background:ROSE,boxShadow:`0 5px 18px ${ROSE}40`}}>Save</button>
+      </header>
+      <main className="flex-1 px-5 pb-12">
+        {f.imageUrl&&<div className="w-full h-44 rounded-2xl overflow-hidden mb-5 mt-4 shadow-lg relative">
+          <img src={f.imageUrl} className="w-full h-full object-cover" onError={e=>e.target.style.display='none'}/>
+          <button onClick={()=>s('imageUrl','')} className="absolute top-2 right-2 size-8 rounded-full flex items-center justify-center" style={{background:'rgba(0,0,0,0.45)'}}><Icon n="close" s={16} c="#fff"/></button>
+        </div>}
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginTop:20,marginBottom:4}}>Memory Title *</label>
+        <input className="w-full px-4 py-3 rounded-xl mb-4 border" style={{fontFamily:'Noto Serif',fontSize:15,background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} placeholder="Our first road trip..." value={f.title} onChange={e=>s('title',e.target.value)} maxLength={200}/>
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:4}}>Date</label>
+        <input type="date" className="w-full px-4 py-3 rounded-xl mb-4 border" style={{fontFamily:'Noto Serif',fontSize:15,background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} value={f.date} onChange={e=>s('date',e.target.value)}/>
+
+        {/* Photo upload section */}
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:8}}>Photo</label>
+        <div className="flex gap-2 mb-3">
+          <button onClick={()=>setPhotoMode('upload')} className="tag transition-all" style={{background:photoMode==='upload'?ROSE:BLUSH,color:photoMode==='upload'?'#fff':ROSE}}>Upload Photo</button>
+          <button onClick={()=>setPhotoMode('url')} className="tag transition-all" style={{background:photoMode==='url'?ROSE:BLUSH,color:photoMode==='url'?'#fff':ROSE}}>Paste URL</button>
+        </div>
+        {photoMode==='upload'?(
+          <div>
+            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleFile}/>
+            <button onClick={()=>fileRef.current?.click()} className="w-full py-4 rounded-xl mb-4 flex items-center justify-center gap-3 transition-all active:scale-[0.98]" style={{background:BLUSH,border:`2px dashed ${ROSE}30`,color:ROSE}}>
+              {uploading?<span className="pulse" style={{fontFamily:'Inter',fontSize:13,fontWeight:600}}>Compressing...</span>:
+              <><Icon n="add_photo_alternate" s={22} c={ROSE}/><span style={{fontFamily:'Inter',fontSize:13,fontWeight:600}}>{f.imageUrl?'Change Photo':'Choose Photo'}</span></>}
+            </button>
+          </div>
+        ):(
+          <input className="w-full px-4 py-3 rounded-xl mb-4 border" style={{fontFamily:'Noto Serif',fontSize:15,background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} placeholder="https://..." value={f.imageUrl.startsWith('data:')?'':f.imageUrl} onChange={e=>s('imageUrl',e.target.value)}/>
+        )}
+
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:4}}>Your words</label>
+        <textarea className="w-full px-4 py-3 rounded-xl mb-4 border resize-none" style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:14,background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a',minHeight:110}} placeholder="What made this moment magic..." value={f.caption} onChange={e=>s('caption',e.target.value)} maxLength={2000}/>
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:8}}>Tags</label>
+        <div className="flex flex-wrap gap-2 mb-5">
+          {TAGS.map(t=><button key={t} onClick={()=>tog(t)} className="tag transition-all" style={{background:f.tags.includes(t)?(TAGCOLORS[t]||ROSE):BLUSH,color:f.tags.includes(t)?'#fff':ROSE}}>{t}</button>)}
+        </div>
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:8}}>Added by</label>
+        <div className="flex gap-3">
+          {[cfg.me,cfg.her].map(n=><button key={n} onClick={()=>s('addedBy',n)} className="flex-1 py-3 rounded-full text-sm font-semibold transition-all" style={{fontFamily:'Inter',background:f.addedBy===n?ROSE:BLUSH,color:f.addedBy===n?'#fff':ROSE}}>{n}</button>)}
+        </div>
+      </main>
+    </div>
+  );
+};
+
+// ── Compose Letter ────────────────────────────────────────
+const ComposeLetter=({cfg,onSave,onClose})=>{
+  const [f,setF]=useState({title:'',content:'',author:cfg.me,type:LETTER_TYPES[0],unlockDate:''});
+  const s=(k,v)=>setF(p=>({...p,[k]:v}));
+  const recipient=f.author===cfg.me?cfg.her:cfg.me;
+
+  return(
+    <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto watercolor-quill">
+      <header className="flex items-center justify-between px-5 py-4 sticky top-0 z-10" style={{background:'rgba(253,250,249,0.92)',backdropFilter:'blur(14px)'}}>
+        <button onClick={onClose} style={{color:`${ROSE}80`}}><Icon n="arrow_back_ios" s={22}/></button>
+        <h1 style={{fontFamily:'Great Vibes',fontSize:38,color:`${ROSE}cc`}}>New Letter</h1>
+        <button onClick={()=>f.title&&f.content&&onSave(f)} className="px-6 py-2 rounded-full text-white" style={{fontFamily:'Great Vibes',fontSize:24,background:ROSE,boxShadow:`0 5px 18px ${ROSE}40`}}>Seal</button>
+      </header>
+      <main className="flex-1 px-5 pb-12">
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginTop:20,marginBottom:4}}>Letter Title *</label>
+        <input className="w-full px-4 py-3 rounded-xl mb-4 border" style={{fontFamily:'Great Vibes',fontSize:26,background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} placeholder="My dearest..." value={f.title} onChange={e=>s('title',e.target.value)} maxLength={200}/>
+
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:8}}>Letter Type</label>
+        <div className="flex flex-wrap gap-2 mb-4">
+          {LETTER_TYPES.map(t=><button key={t} onClick={()=>s('type',t)} className="tag transition-all" style={{background:f.type===t?ROSE:BLUSH,color:f.type===t?'#fff':ROSE}}>{t}</button>)}
+        </div>
+
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:8}}>From</label>
+        <div className="flex gap-3 mb-4">
+          {[cfg.me,cfg.her].map(n=><button key={n} onClick={()=>s('author',n)} className="flex-1 py-2.5 rounded-full text-sm font-semibold transition-all" style={{fontFamily:'Inter',background:f.author===n?ROSE:BLUSH,color:f.author===n?'#fff':ROSE}}>{n}</button>)}
+        </div>
+
+        <label style={{fontFamily:'Inter',fontSize:11,color:SAGE,textTransform:'uppercase',letterSpacing:'0.08em',display:'block',marginBottom:4}}>Seal Until (optional)</label>
+        <p style={{fontFamily:'Inter',fontSize:11,color:`${SAGE}99`,marginBottom:8}}>Set a date to keep this letter locked until then</p>
+        <input type="date" className="w-full px-4 py-3 rounded-xl mb-6 border" style={{fontFamily:'Noto Serif',fontSize:14,background:'rgba(255,255,255,0.75)',borderColor:`${ROSE}30`,color:'#2d1a1a'}} value={f.unlockDate} onChange={e=>s('unlockDate',e.target.value)}/>
+
+        <h2 style={{fontFamily:'Great Vibes',fontSize:32,color:'#4a2a2a',marginBottom:14}}>My Dearest {recipient}...</h2>
+        <textarea className="w-full py-2 resize-none border-0 border-b-2" style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:15,background:'transparent',borderBottomColor:`${ROSE}25`,color:'#2d1a1a',minHeight:260,lineHeight:1.9}} placeholder="Let your heart flow onto the page..." value={f.content} onChange={e=>s('content',e.target.value)} maxLength={10000}/>
+
+        {/* Toolbar */}
+        <div className="flex justify-center mt-8">
+          <div className="flex items-center gap-5 px-7 py-3 rounded-full" style={{background:'rgba(255,255,255,0.65)',backdropFilter:'blur(8px)',border:`1px solid ${ROSE}12`}}>
+            {['favorite','format_quote','auto_awesome','star'].map(ic=>(
+              <button key={ic} style={{color:`${ROSE}55`}}><Icon n={ic} s={22}/></button>
+            ))}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+// ── View Memory Modal ─────────────────────────────────────
+const ViewMemory=({memory,onClose,onDelete})=>(
+  <div className="fixed inset-0 z-50 flex items-end justify-center" style={{background:'rgba(45,26,26,0.55)',backdropFilter:'blur(5px)'}} onClick={onClose}>
+    <div className="w-full max-w-md bg-white rounded-t-3xl max-h-[90vh] overflow-y-auto slide-up" onClick={e=>e.stopPropagation()}>
+      {memory.imageUrl&&<div className="w-full h-56 overflow-hidden rounded-t-3xl"><img src={memory.imageUrl} className="w-full h-full object-cover" onError={e=>e.target.style.display='none'}/></div>}
+      <div className="p-6">
+        <h2 style={{fontFamily:'Noto Serif',fontWeight:700,fontSize:22,color:'#2d1a1a',marginBottom:4}}>{memory.title}</h2>
+        {memory.date&&<p style={{fontFamily:'Inter',fontSize:12,color:SAGE,marginBottom:14}}>{fmtDate(memory.date)}</p>}
+        {memory.caption&&<div className="stain p-4 rounded-2xl mb-4"><p style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:14,lineHeight:1.8,color:'#4a2a2a'}}>"{memory.caption}"</p></div>}
+        {memory.tags?.length>0&&<div className="flex flex-wrap gap-2 mb-4">{memory.tags.map(t=><span key={t} className="tag" style={{background:BLUSH,color:ROSE}}>{t}</span>)}</div>}
+        {memory.addedBy&&<p style={{fontFamily:'Inter',fontSize:11,color:SAGE,marginBottom:20}}>Added by {memory.addedBy}</p>}
+        <div className="flex gap-3">
+          <button onClick={onDelete} className="flex-1 py-3 rounded-full text-sm font-semibold" style={{fontFamily:'Inter',background:'#ffeaea',color:'#c05050'}}>Delete</button>
+          <button onClick={onClose} className="flex-1 py-3 rounded-full text-sm font-semibold text-white" style={{fontFamily:'Inter',background:ROSE}}>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+// ── Read Letter Modal ─────────────────────────────────────
+const ReadLetter=({letter,cfg,onClose,onDelete})=>{
+  const recipient=letter.author===cfg.me?cfg.her:cfg.me;
+  return(
+    <div className="fixed inset-0 z-50 flex items-end justify-center" style={{background:'rgba(45,26,26,0.55)',backdropFilter:'blur(5px)'}} onClick={onClose}>
+      <div className="w-full max-w-md rounded-t-3xl max-h-[92vh] overflow-y-auto slide-up" style={{background:'#FFFAF5'}} onClick={e=>e.stopPropagation()}>
+        <div className="p-8">
+          <div className="text-center mb-5">
+            <Icon n="mail" s={30} f={1} c={`${ROSE}55`}/>
+            <div className="h-px my-5" style={{background:`${ROSE}18`}}/>
+            <h2 style={{fontFamily:'Great Vibes',fontSize:40,color:'#2d1a1a'}}>{letter.title}</h2>
+            <p style={{fontFamily:'Inter',fontSize:10,textTransform:'uppercase',letterSpacing:'0.15em',color:SAGE,marginTop:6}}>{letter.type} · {letter.createdAt}</p>
+          </div>
+          <h3 style={{fontFamily:'Great Vibes',fontSize:26,color:'#4a2a2a',marginBottom:16}}>My Dearest {recipient}...</h3>
+          <p style={{fontFamily:'Noto Serif',fontStyle:'italic',fontSize:14,lineHeight:2,whiteSpace:'pre-wrap',color:'#4a2a2a',marginBottom:24}}>{letter.content}</p>
+          <div className="h-px mb-4" style={{background:`${ROSE}15`}}/>
+          <p className="text-right mb-6" style={{fontFamily:'Great Vibes',fontSize:26,color:ROSE}}>— {letter.author}</p>
+          <div className="flex gap-3">
+            <button onClick={onDelete} className="flex-1 py-3 rounded-full text-sm font-semibold" style={{fontFamily:'Inter',background:'#ffeaea',color:'#c05050'}}>Delete</button>
+            <button onClick={onClose} className="flex-1 py-3 rounded-full text-sm font-semibold text-white" style={{fontFamily:'Inter',background:ROSE}}>Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── Root App ──────────────────────────────────────────────
+function App(){
+  const [screen,setScreen]=useState('loading');
+  const [cfg,setCfg]=useState(null);
+  const [memories,setMemories]=useState([]);
+  const [letters,setLetters]=useState([]);
+  const [bucket,setBucket]=useState([]);
+  const [notes,setNotes]=useState([]);
+  const [overlay,setOverlay]=useState(null);
+
+  useEffect(()=>{
+    (async()=>{
+      const code=getCoupleCode();
+      if(!code){setTimeout(()=>setScreen('gate'),900);return}
+      const c=validateConfig(await retrieve('heart-config'));
+      if(c)setCfg(c);
+      setMemories(validateArray(await retrieve('heart-memories')).map(sanitizeMemory).filter(Boolean));
+      setLetters(validateArray(await retrieve('heart-letters')).map(sanitizeLetter).filter(Boolean));
+      setBucket(validateArray(await retrieve('heart-bucket')).map(sanitizeBucket).filter(Boolean));
+      setNotes(validateArray(await retrieve('heart-notes')).map(sanitizeNote).filter(Boolean));
+      setTimeout(()=>setScreen(c?'heart':'setup'),900);
+    })();
+  },[]);
+
+  const go=(s)=>{setOverlay(null);setScreen(s)};
+
+  // Called when "Start Fresh" is chosen — generate code then go to setup
+  const handleNewCouple=()=>{
+    const code=genCode();
+    localStorage.setItem('heart-couple-code',code);
+    setScreen('setup');
+  };
+
+  // Called when user enters existing code — load data and go to heart
+  const handleJoinCouple=async(code,data)=>{
+    if(data){
+      if(data['heart-config']){const c=validateConfig(data['heart-config']);if(c){setCfg(c);await localSet('heart-config',c)}}
+      if(data['heart-memories']){const m=validateArray(data['heart-memories']).map(sanitizeMemory).filter(Boolean);setMemories(m);await localSet('heart-memories',m)}
+      if(data['heart-letters']){const l=validateArray(data['heart-letters']).map(sanitizeLetter).filter(Boolean);setLetters(l);await localSet('heart-letters',l)}
+      if(data['heart-bucket']){const b=validateArray(data['heart-bucket']).map(sanitizeBucket).filter(Boolean);setBucket(b);await localSet('heart-bucket',b)}
+      if(data['heart-notes']){const n=validateArray(data['heart-notes']).map(sanitizeNote).filter(Boolean);setNotes(n);await localSet('heart-notes',n)}
+    }
+    const hasCfg=!!(data&&validateConfig(data['heart-config']));
+    setScreen(hasCfg?'heart':'setup');
+  };
+
+  const saveMemory=(f)=>{
+    const m={...f,id:Date.now(),createdAt:new Date().toISOString()};
+    const u=[...memories,m].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+    setMemories(u);store('heart-memories',u);
+    setOverlay(null);setScreen('thread');
+  };
+
+  const saveLetter=(f)=>{
+    const l={...f,id:Date.now(),createdAt:new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
+    const u=[l,...letters];
+    setLetters(u);store('heart-letters',u);
+    setOverlay(null);setScreen('vault');
+  };
+
+  const delMemory=(id)=>{const u=memories.filter(m=>m.id!==id);setMemories(u);store('heart-memories',u);setOverlay(null)};
+  const delLetter=(id)=>{const u=letters.filter(l=>l.id!==id);setLetters(u);store('heart-letters',u);setOverlay(null)};
+
+  const saveNote=(n)=>{
+    const note={...n,id:Date.now(),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+    const u=[note,...notes];
+    setNotes(u);store('heart-notes',u);
+  };
+  const delNote=(id)=>{const u=notes.filter(n=>n.id!==id);setNotes(u);store('heart-notes',u)};
+
+  const importData=(data)=>{
+    if(data.config){setCfg(data.config);store('heart-config',data.config)}
+    if(data.memories){setMemories(data.memories);store('heart-memories',data.memories)}
+    if(data.letters){setLetters(data.letters);store('heart-letters',data.letters)}
+    if(data.bucket){setBucket(data.bucket);store('heart-bucket',data.bucket)}
+    if(data.notes){setNotes(data.notes);store('heart-notes',data.notes)}
+  };
+
+  if(screen==='loading')return(
+    <div className="min-h-screen flex items-center justify-center watercolor-bg">
+      <div className="text-center fade-in">
+        <div className="heartbeat inline-block mb-4"><Icon n="favorite" s={56} f={1} c={ROSE}/></div>
+        <p style={{fontFamily:'Great Vibes',fontSize:36,color:ROSE}}>The Heart</p>
+      </div>
+    </div>
+  );
+
+  if(screen==='gate')return <CoupleGate onNew={handleNewCouple} onJoin={handleJoinCouple}/>;
+
+  if(screen==='setup')return <Setup onDone={(d)=>{store('heart-config',d);setCfg(d);setScreen('heart')}}/>;
+
+  return(
+    <div style={{background:BG,fontFamily:'Noto Serif,serif'}}>
+      {screen==='heart'&&<Heart cfg={cfg} memories={memories} letters={letters} notes={notes} go={go} setOverlay={setOverlay} onSaveNote={saveNote} onDeleteNote={delNote}/>}
+      {screen==='thread'&&<Thread memories={memories} cfg={cfg} setOverlay={setOverlay}/>}
+      {screen==='vault'&&<Vault letters={letters} setOverlay={setOverlay}/>}
+      {screen==='future'&&<Future bucket={bucket} setBucket={setBucket}/>}
+      {screen==='profile'&&<Profile cfg={cfg} setCfg={(c)=>{store('heart-config',c);setCfg(c)}} memories={memories} letters={letters} bucket={bucket} notes={notes} onImport={importData}/>}
+
+      <BottomNav cur={screen} go={go}/>
+
+      {overlay?.type==='composeMemory'&&<ComposeMemory cfg={cfg} onSave={saveMemory} onClose={()=>setOverlay(null)}/>}
+      {overlay?.type==='composeLetter'&&<ComposeLetter cfg={cfg} onSave={saveLetter} onClose={()=>setOverlay(null)}/>}
+      {overlay?.type==='viewMemory'&&<ViewMemory memory={overlay.item} onClose={()=>setOverlay(null)} onDelete={()=>delMemory(overlay.item.id)}/>}
+      {overlay?.type==='readLetter'&&<ReadLetter letter={overlay.item} cfg={cfg} onClose={()=>setOverlay(null)} onDelete={()=>delLetter(overlay.item.id)}/>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
